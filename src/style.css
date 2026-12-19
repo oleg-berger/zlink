@@ -1,0 +1,402 @@
+@tailwind base;
+@tailwind utilities;
+:root {
+  --ink: #191a17;
+  --muted: #62635d;
+  --paper: #f8f8f5;
+  --gold: #ffbf48;
+  --mono: "IBM Plex Mono", Menlo, monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    "Inter Variable",
+    -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wrap {
+  width: min(1056px, 100% - 64px);
+  margin: auto;
+}
+.toolbar,
+.cap,
+dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar {
+  height: 76px;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.brand span {
+  width: 32px;
+  height: 32px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+button,
+a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button:hover,
+a:hover,
+nav button[aria-pressed="true"] {
+  background: #efefea;
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid #2058ae;
+  outline-offset: 3px;
+}
+nav button {
+  width: 120px;
+  color: var(--muted);
+}
+main.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 38.64%);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+  padding: 64px 0;
+}
+.editor {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  font-size: clamp(34px, 3.7vw, 46px);
+  line-height: 1.4;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 17px;
+  margin-top: 6px;
+}
+.cap {
+  height: 32px;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+.cap span {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+  text-align: right;
+}
+.cap label,
+.money b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.field textarea,
+.money {
+  border: 1px solid #c4c5bd;
+  display: block;
+  background: white;
+  border-radius: 10px;
+  width: 100%;
+  padding: 16px;
+  resize: vertical;
+}
+.field textarea {
+  min-height: 74px;
+  line-height: 20px;
+}
+.field textarea:first-of-type:not(#memo) {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.field .address {
+  height: 78px;
+}
+.field .inspect {
+  height: 110px;
+}
+.field #memo {
+  height: 74px;
+  padding-top: 18px;
+}
+.money {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  gap: 8px;
+}
+.money input {
+  font: 500 21px var(--mono);
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+.money:focus-within {
+  outline: 3px solid #2058ae;
+  outline-offset: 3px;
+}
+[aria-invalid="true"],
+.money:has([aria-invalid="true"]) {
+  border-color: #ae3523 !important;
+}
+.hint,
+.error {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #236340;
+}
+.hint:empty,
+.error:empty {
+  display: none;
+}
+.error {
+  color: #a52a20;
+}
+.privacy,
+dt {
+  color: var(--muted);
+}
+dl > div {
+  min-height: 50px;
+  gap: 20px;
+}
+dd {
+  font: 500 14px/1.45 var(--mono);
+  overflow-wrap: anywhere;
+  text-align: right;
+  white-space: pre-wrap;
+}
+.ticket {
+  background: var(--gold);
+  border-radius: 22px;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+}
+.ticketHead {
+  height: 70px;
+  padding: 0 26px;
+  font: 500 12px var(--mono);
+  letter-spacing: 1px;
+}
+canvas {
+  display: block;
+  width: min(228px, 85%);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  border-radius: 10px;
+  margin: auto;
+}
+.value,
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 94px;
+}
+.value strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-width: 92%;
+}
+.value span {
+  font: 500 13px var(--mono);
+  color: #503d1a;
+}
+.empty {
+  height: 322px;
+  padding: 24px;
+  gap: 12px;
+  max-width: 300px;
+  margin: auto;
+}
+.empty strong {
+  font-size: 22px;
+}
+.tear {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tear:before,
+.tear:after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: var(--paper);
+  border-radius: 50%;
+  margin-left: -11px;
+}
+.tear:after {
+  margin: 0 -11px 0 0;
+}
+.tear span {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #886021 0 5px,
+    transparent 5px 12px
+  );
+}
+.exports {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  min-height: 196px;
+  padding: 20px 24px;
+  gap: 6px;
+}
+.exports label {
+  font: 500 11px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #503d1a;
+}
+.exports span {
+  font-size: 12px;
+}
+.exports textarea {
+  resize: none;
+  display: block;
+  width: 100%;
+  font: 400 12px/17px var(--mono);
+  overflow-wrap: anywhere;
+  background: transparent;
+}
+.exports textarea::placeholder {
+  color: #503d1a;
+}
+.actions {
+  width: min(100%, 322px);
+  margin: 6px auto 0;
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 10px;
+}
+.actions button {
+  background: #ffe1a4;
+  min-height: 46px;
+}
+.actions button:first-child {
+  background: var(--ink);
+  color: white;
+}
+.actions button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+@media (max-width: 960px) {
+  main.wrap {
+    gap: 26px;
+  }
+  .field .address {
+    height: 104px;
+  }
+  .field .inspect {
+    height: 140px;
+  }
+  .privacy {
+    font-size: 13px;
+  }
+}
+@media (max-width: 840px) {
+  .wrap {
+    width: min(560px, 100% - 40px);
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    height: 112px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+  main.wrap {
+    grid-template-columns: 100%;
+    padding: 32px 0 40px;
+    gap: 30px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  .subtitle {
+    font-size: 15px;
+  }
+  .ticket {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+  .privacy {
+    font-size: 12px;
+  }
+  .field .address {
+    height: 100px;
+  }
+}
+@media (max-width: 380px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .brand {
+    font-size: 21px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .cap span {
+    font-size: 11px;
+  }
+  .cap label {
+    font-size: 14px;
+  }
+  .exports {
+    padding: 18px 14px;
+  }
+  .ticketHead {
+    padding: 0 16px;
+  }
+  .actions button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      background 0.15s,
+      filter 0.15s;
+  }
+}
